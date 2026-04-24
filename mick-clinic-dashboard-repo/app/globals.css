@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-cream text-ink-900 font-sans;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Thin warm scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(180, 140, 100, 0.2);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(180, 140, 100, 0.4);
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-ink-900;
+  }
+
+  /* Prevent horizontal overflow globally without creating new sticky context */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-ink-200 rounded-xl shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-2xs font-medium tracking-wide;
+  }
+
+  /* Pill tab button for top nav */
+  .tab-pill {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium tracking-wide
+           text-ink-500 hover:text-ink-900 transition-colors whitespace-nowrap;
+  }
+  .tab-pill-active {
+    @apply bg-white text-ink-900 shadow-card font-bold;
+  }
+
+  /* Filter chip (rounded rectangle, brand outline) */
+  .filter-chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-brand-200/60
+           text-[11px] text-ink-600 hover:bg-brand-500 hover:text-white hover:border-brand-500
+           transition-colors whitespace-nowrap;
+  }
+  .filter-chip-active {
+    @apply bg-brand-500 text-white border-brand-500;
+  }
+
+  /* Serif display treatment */
+  .display {
+    @apply font-serif font-bold tracking-tight text-ink-900;
+  }
+
+  /* Small all-caps eyebrow label */
+  .eyebrow {
+    @apply text-[10px] tracking-[0.2em] uppercase text-brand-500 font-semibold;
+  }
+}
